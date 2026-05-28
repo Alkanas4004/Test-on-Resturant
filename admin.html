@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Foodie Idla | لوحة التحكم الفاخرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== متغيرات الألوان الجديدة (أسود وذهبي فاخر) ========== */
+        :root {
+            --primary: #d4af37;
+            --primary-light: #f5d742;
+            --primary-dark: #b4941a;
+            --gold: #d4af37;
+            --gold-light: #f5e7a3;
+            --gold-dark: #9a7b2c;
+            --bg: #0a0a0a;
+            --surface: #121212;
+            --surface-light: #1e1e1e;
+            --text: #ffffff;
+            --text-muted: #bbbbbb;
+            --text-light: #999999;
+            --danger: #e74c3c;
+            --danger-dark: #c0392b;
+            --success: #27ae60;
+            --success-dark: #1e8449;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.2);
+            --radius: 24px;
+            --radius-sm: 16px;
+            --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Cairo', 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            direction: rtl;
+            padding: 24px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+
+        /* شاشة الدخول */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .login-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow-gold);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .login-card i {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .login-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 20px 0;
+            border: 1px solid #333;
+            border-radius: 60px;
+            font-size: 1rem;
+            background: #1a1a1a;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .login-card input:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .login-card button {
+            background: linear-gradient(135deg, var(--primary), var(--gold-dark));
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .login-card button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* الهيدر */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: var(--surface);
+            padding: 16px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 8px 22px;
+            border-radius: 40px;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* التبويبات */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: var(--surface);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--gold-dark));
+            color: #000;
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* بطاقات الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .stat-card i {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .stat-card .number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        /* الأقسام */
+        .section-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            border-right: 4px solid var(--gold);
+            padding-right: 18px;
+            font-weight: 700;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 24px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 16px;
+            background: #1a1a1a;
+            color: var(--text);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        .image-preview {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-top: 8px;
+            border: 1px solid var(--gold);
+            display: none;
+        }
+
+        button.btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--gold-dark));
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        button.btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        button.btn-danger {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        /* الجدول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            text-align: center;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .menu-image {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--gold);
+        }
+
+        .action-icon {
+            cursor: pointer;
+            margin: 0 8px;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .action-icon.edit { color: var(--gold); }
+        .action-icon.delete { color: var(--danger); }
+        .action-icon:hover { transform: scale(1.1); }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: var(--text);
+        }
+
+        /* التوست */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: var(--surface);
+            padding: 14px 28px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            z-index: 2000;
+            border-right: 5px solid var(--gold);
+            font-weight: bold;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .form-row { flex-direction: column; }
+            table, thead, tbody, th, td, tr { display: block; }
+            td { text-align: right; padding: 10px; border: none; position: relative; }
+            td::before { content: attr(data-label); font-weight: bold; display: inline-block; width: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+        <i class="fas fa-crown"></i>
+        <h2>تسجيل الدخول</h2>
+        <input type="password" id="adminPassword" placeholder="كلمة المرور">
+        <button onclick="checkAdminLogin()">دخول</button>
+        <div id="loginError" class="error-msg" style="color:var(--danger); margin-top:12px;"></div>
+    </div>
+</div>
+
+<div id="adminDashboard" style="display: none;">
+    <div class="admin-header">
+        <div class="logo"><h1><i class="fas fa-gem"></i> Foodie Idla | لوحة التحكم الفاخرة</h1></div>
+        <div class="admin-info">
+            <span>✨ مرحباً، المدير ✨</span>
+            <button class="logout-btn" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="stats">📊 الإحصائيات</button>
+        <button class="tab-btn" data-tab="menu">🍽️ إدارة المنيو</button>
+        <button class="tab-btn" data-tab="orders">🧾 إدارة الطلبات</button>
+        <button class="tab-btn" data-tab="users">👥 المستخدمين</button>
+        <button class="tab-btn" data-tab="settings">⚙️ الإعدادات</button>
+    </div>
+
+    <div id="tab-stats" class="tab-content">
+        <div class="stats-grid" id="statsContainer"></div>
+    </div>
+
+    <div id="tab-menu" class="tab-content" style="display: none;">
+        <div class="section-card">
+            <div class="section-title">✨ إضافة صنف جديد</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>اسم الطبق</label>
+                    <input type="text" id="newItemName" placeholder="مثلاً: ستيك فريتس">
+                </div>
+                <div class="form-group">
+                    <label>السعر ($)</label>
+                    <input type="number" id="newItemPrice" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>صورة المنتج</label>
+                    <input type="file" id="newItemImageFile" accept="image/*" onchange="previewImage(this, 'newImagePreview')">
+                    <img id="newImagePreview" class="image-preview">
+                </div>
+                <div class="form-group">
+                    <label>التصنيف</label>
+                    <select id="newItemCategory">
+                        <option value="main">رئيسي</option>
+                        <option value="appetizer">مقبلات</option>
+                        <option value="dessert">حلويات</option>
+                        <option value="drink">مشروبات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>خصم (مثال: 10%)</label>
+                    <input type="text" id="newItemDiscount" placeholder="10%">
+                </div>
+                <div><button class="btn-primary" onclick="addMenuItem()"><i class="fas fa-plus"></i> إضافة</button></div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">📋 قائمة الأصناف</div>
+            <div class="search-box">
+                <input type="text" id="searchMenu" placeholder="🔍 بحث في المنيو..." onkeyup="filterMenuItems()">
+            </div>
+            <div style="overflow-x: auto;">
+                <table id="menuTable">
+                    <thead><tr><th>#</th><th>الصورة</th><th>الاسم</th><th>السعر</th><th>الخصم</th><th>التصنيف</th><th>إجراءات</th></tr></thead>
+                    <tbody id="menuTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-orders" class="tab-content" style="display: none;">
+        <div class="section-card">
+            <div class="section-title">📦 الطلبات الواردة</div>
+            <div style="overflow-x: auto;">
+                <table id="ordersTable"><thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>المنتجات</th><th>الإجمالي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="ordersTableBody"></tbody></table>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-users" class="tab-content" style="display: none;">
+        <div class="section-card">
+            <div class="section-title">👥 ملفات المستخدمين</div>
+            <div style="overflow-x: auto;"><table id="usersTable"><thead><tr><th>المعرف</th><th>البريد الإلكتروني</th><th>عدد الطلبات</th><th>إجمالي المشتريات</th><th>آخر نشاط</th></tr></thead><tbody id="usersTableBody"></tbody></table></div>
+        </div>
+    </div>
+
+    <div id="tab-settings" class="tab-content" style="display: none;">
+        <div class="section-card">
+            <div class="section-title">⚙️ الإعدادات العامة</div>
+            <p><button class="btn-danger" onclick="clearAllData()"><i class="fas fa-trash-alt"></i> مسح جميع بيانات المتجر (إعادة ضبط)</button></p>
+            <p><button class="btn-primary" onclick="exportData()"><i class="fas fa-download"></i> تصدير التقرير (JSON)</button></p>
+            <hr style="margin: 20px 0; border-color:#333;">
+            <h4>🔐 تغيير كلمة مرور المشرف</h4>
+            <div class="form-row">
+                <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة">
+                <button class="btn-primary" onclick="changeAdminPassword()">تحديث</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set, get, push, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDieiA9yvt5s4CA_8rgThySfrY_F6hGWP0",
+        authDomain: "food-3baba.firebaseapp.com",
+        databaseURL: "https://food-3baba-default-rtdb.firebaseio.com",
+        projectId: "food-3baba",
+        storageBucket: "food-3baba.firebasestorage.app",
+        messagingSenderId: "909624540539",
+        appId: "1:909624540539:web:80da427902172c429551de"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    const storage = getStorage(app);
+
+    let menuItems = [];
+    let orders = [];
+    let users = [];
+
+    // بيانات افتراضية (صور placeholder)
+    const defaultMenu = [
+        { id: 1, name: "ستيك فريتس", price: 29.99, category: "main", image: "https://placehold.co/200x200?text=Steak", discount: null },
+        { id: 2, name: "دجاج ألفريدو", price: 18.50, category: "main", image: "https://placehold.co/200x200?text=Alfredo", discount: "10%" },
+        { id: 3, name: "شوربة الفطر", price: 12.99, category: "appetizer", image: "https://placehold.co/200x200?text=Soup", discount: null },
+        { id: 4, name: "تشيز كيك نيويورك", price: 8.50, category: "dessert", image: "https://placehold.co/200x200?text=Cheesecake", discount: "5%" },
+        { id: 5, name: "عصير مانجو", price: 5.99, category: "drink", image: "https://placehold.co/200x200?text=Mango", discount: null },
+        { id: 6, name: "بيتزا مارجريتا", price: 15.99, category: "main", image: "https://placehold.co/200x200?text=Pizza", discount: null },
+        { id: 7, name: "سيزر سلطة", price: 9.99, category: "appetizer", image: "https://placehold.co/200x200?text=Salad", discount: "15%" },
+        { id: 8, name: "مكرونة بولونيز", price: 17.50, category: "main", image: "https://placehold.co/200x200?text=Pasta", discount: null },
+        { id: 9, name: "كريب نوتيلا", price: 11.99, category: "dessert", image: "https://placehold.co/200x200?text=Crepe", discount: null },
+        { id: 10, name: "كوكاكولا", price: 3.50, category: "drink", image: "https://placehold.co/200x200?text=Coke", discount: null },
+        { id: 11, name: "برجر لحم", price: 14.99, category: "main", image: "https://placehold.co/200x200?text=Burger", discount: "5%" },
+        { id: 12, name: "بطاطس مقلية", price: 6.99, category: "appetizer", image: "https://placehold.co/200x200?text=Fries", discount: null },
+        { id: 13, name: "آيس كريم فانيليا", price: 4.99, category: "dessert", image: "https://placehold.co/200x200?text=IceCream", discount: null },
+        { id: 14, name: "عصير برتقال", price: 4.50, category: "drink", image: "https://placehold.co/200x200?text=Orange", discount: null },
+        { id: 15, name: "سمك مشوي", price: 22.99, category: "main", image: "https://placehold.co/200x200?text=Fish", discount: "10%" }
+    ];
+
+    async function loadData() {
+        const menuSnap = await get(ref(database, 'menu'));
+        if (menuSnap.exists()) menuItems = menuSnap.val();
+        else { menuItems = defaultMenu; await set(ref(database, 'menu'), menuItems); }
+
+        const ordersSnap = await get(ref(database, 'orders'));
+        orders = ordersSnap.exists() ? Object.values(ordersSnap.val()) : [];
+
+        const usersSnap = await get(ref(database, 'users'));
+        if (usersSnap.exists()) {
+            users = Object.values(usersSnap.val()).map(u => ({ id: u.userId || u.id, email: u.email || 'مستخدم', ordersCount: u.ordersCount || 0, totalSpent: u.totalSpent || 0, lastActive: u.lastActive || '-' }));
+        } else {
+            users = [{ id: "user1", email: "user@example.com", ordersCount: 3, totalSpent: 87.45, lastActive: "2025-04-01" }];
+            await set(ref(database, 'users'), users);
+        }
+        updateStats();
+        renderMenuTable();
+        renderOrdersTable();
+        renderUsersTable();
+    }
+
+    function updateStats() {
+        const totalSales = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+        document.getElementById('statsContainer').innerHTML = `
+            <div class="stat-card"><i class="fas fa-utensils"></i><div class="number">${menuItems.length}</div><h3>الأصناف</h3></div>
+            <div class="stat-card"><i class="fas fa-receipt"></i><div class="number">${orders.length}</div><h3>الطلبات</h3></div>
+            <div class="stat-card"><i class="fas fa-dollar-sign"></i><div class="number">$${totalSales.toFixed(2)}</div><h3>إجمالي المبيعات</h3></div>
+            <div class="stat-card"><i class="fas fa-users"></i><div class="number">${users.length}</div><h3>المستخدمين</h3></div>
+        `;
+    }
+
+    window.previewImage = function(input, previewId) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = document.getElementById(previewId);
+                img.src = e.target.result;
+                img.style.display = 'block';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    };
+
+    async function uploadImage(file) {
+        if (!file) return "https://placehold.co/200x200?text=Food";
+        const fileName = `food_${Date.now()}_${file.name}`;
+        const imageRef = storageRef(storage, 'menu_images/' + fileName);
+        await uploadBytes(imageRef, file);
+        return await getDownloadURL(imageRef);
+    }
+
+    window.addMenuItem = async function() {
+        const name = document.getElementById('newItemName').value.trim();
+        const price = parseFloat(document.getElementById('newItemPrice').value);
+        const category = document.getElementById('newItemCategory').value;
+        const discount = document.getElementById('newItemDiscount').value.trim() || null;
+        const fileInput = document.getElementById('newItemImageFile');
+        let imageUrl = "https://placehold.co/200x200?text=Food";
+        if (fileInput.files.length > 0) imageUrl = await uploadImage(fileInput.files[0]);
+        if (!name || isNaN(price)) { alert("يرجى ملء الاسم والسعر"); return; }
+        const newId = Date.now();
+        const newItem = { id: newId, name, price, category, image: imageUrl, discount };
+        menuItems.push(newItem);
+        await set(ref(database, 'menu'), menuItems);
+        renderMenuTable();
+        updateStats();
+        document.getElementById('newItemName').value = '';
+        document.getElementById('newItemPrice').value = '';
+        document.getElementById('newItemImageFile').value = '';
+        document.getElementById('newImagePreview').style.display = 'none';
+        document.getElementById('newItemDiscount').value = '';
+        showToast("✅ تم إضافة الصنف بنجاح");
+    };
+
+    window.editMenuItem = async function(id) {
+        const item = menuItems.find(i => i.id === id);
+        if (!item) return;
+        const newName = prompt("اسم الصنف:", item.name);
+        if (!newName) return;
+        const newPrice = parseFloat(prompt("السعر الجديد:", item.price));
+        if (isNaN(newPrice)) return;
+        let newImageUrl = item.image;
+        const changeImage = confirm("هل تريد تغيير الصورة؟");
+        if (changeImage) {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.onchange = async (e) => {
+                if (e.target.files.length) {
+                    newImageUrl = await uploadImage(e.target.files[0]);
+                    item.name = newName;
+                    item.price = newPrice;
+                    item.image = newImageUrl;
+                    item.discount = prompt("الخصم:", item.discount || "") || null;
+                    await set(ref(database, 'menu'), menuItems);
+                    renderMenuTable();
+                    updateStats();
+                    showToast("✏️ تم التعديل");
+                }
+            };
+            fileInput.click();
+            return;
+        } else {
+            item.name = newName;
+            item.price = newPrice;
+            item.discount = prompt("الخصم:", item.discount || "") || null;
+            await set(ref(database, 'menu'), menuItems);
+            renderMenuTable();
+            updateStats();
+            showToast("✏️ تم التعديل");
+        }
+    };
+
+    window.deleteMenuItem = async function(id) {
+        if (confirm("حذف العنصر نهائياً؟")) {
+            menuItems = menuItems.filter(i => i.id !== id);
+            await set(ref(database, 'menu'), menuItems);
+            renderMenuTable();
+            updateStats();
+            showToast("🗑️ تم الحذف");
+        }
+    };
+
+    function renderMenuTable(filter = '') {
+        const tbody = document.getElementById('menuTableBody');
+        let filtered = menuItems.filter(item => item.name.includes(filter));
+        tbody.innerHTML = filtered.map(item => `
+            <tr>
+                <td data-label="#">${item.id}</td>
+                <td data-label="الصورة"><img src="${item.image}" class="menu-image" onerror="this.src='https://placehold.co/200x200?text=Error'"></td>
+                <td data-label="الاسم">${item.name}</td>
+                <td data-label="السعر">$${item.price.toFixed(2)}</td>
+                <td data-label="الخصم">${item.discount || '-'}</td>
+                <td data-label="التصنيف">${item.category}</td>
+                <td data-label="إجراءات">
+                    <i class="fas fa-edit action-icon edit" onclick="window.editMenuItem(${item.id})"></i>
+                    <i class="fas fa-trash-alt action-icon delete" onclick="window.deleteMenuItem(${item.id})"></i>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    window.filterMenuItems = function() {
+        renderMenuTable(document.getElementById('searchMenu').value);
+    };
+
+    function renderOrdersTable() {
+        const tbody = document.getElementById('ordersTableBody');
+        if (!orders.length) { tbody.innerHTML = '<tr><td colspan="6">لا توجد طلبات</td></tr>'; return; }
+        tbody.innerHTML = orders.map(order => `
+            <tr>
+                <td data-label="رقم الطلب">#${order.id?.slice(-8) || order.id}</td>
+                <td data-label="التاريخ">${new Date(order.date).toLocaleString()}</td>
+                <td data-label="المنتجات">${order.items?.map(i => `${i.name} (${i.qty})`).join(', ')}</td>
+                <td data-label="الإجمالي">$${(order.total || 0).toFixed(2)}</td>
+                <td data-label="الحالة"><select onchange="window.updateOrderStatus('${order.id}', this.value)" class="status-select"><option ${order.status === 'pending' ? 'selected' : ''} value="pending">قيد الانتظار</option><option ${order.status === 'preparing' ? 'selected' : ''} value="preparing">تحضير</option><option ${order.status === 'done' ? 'selected' : ''} value="done">جاهز</option></select></td>
+                <td data-label="إجراءات"><i class="fas fa-trash-alt action-icon delete" onclick="window.deleteOrder('${order.id}')"></i></td>
+            </tr>
+        `).join('');
+    }
+
+    window.updateOrderStatus = async function(orderId, newStatus) {
+        const order = orders.find(o => o.id === orderId);
+        if (order) { order.status = newStatus; await update(ref(database, `orders/${orderId}`), { status: newStatus }); showToast("تم تحديث الحالة"); renderOrdersTable(); updateStats(); }
+    };
+    window.deleteOrder = async function(orderId) {
+        if (confirm("حذف الطلب؟")) { await remove(ref(database, `orders/${orderId}`)); orders = orders.filter(o => o.id !== orderId); renderOrdersTable(); updateStats(); showToast("تم الحذف"); }
+    };
+    function renderUsersTable() {
+        const tbody = document.getElementById('usersTableBody');
+        tbody.innerHTML = users.map(u => `<tr><td>${u.id}</td><td>${u.email}</td><td>${u.ordersCount}</td><td>$${u.totalSpent.toFixed(2)}</td><td>${u.lastActive}</td></tr>`).join('');
+    }
+
+    window.clearAllData = async function() {
+        if (confirm("مسح كل البيانات؟ لا يمكن التراجع!")) { await set(ref(database, 'menu'), defaultMenu); await set(ref(database, 'orders'), {}); await set(ref(database, 'users'), []); await loadData(); showToast("تمت إعادة الضبط"); }
+    };
+    window.exportData = function() {
+        const dataStr = JSON.stringify({ menu: menuItems, orders, users, date: new Date() }, null, 2);
+        const blob = new Blob([dataStr], {type: "application/json"});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `foodie_backup_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href);
+        showToast("تم التصدير");
+    };
+    window.changeAdminPassword = function() {
+        const newPass = document.getElementById('newAdminPass').value;
+        if (newPass.length < 4) { alert("كلمة مرور قصيرة"); return; }
+        localStorage.setItem('adminPassword', btoa(newPass));
+        showToast("تم تغيير كلمة المرور");
+        document.getElementById('newAdminPass').value = '';
+    };
+    window.checkAdminLogin = function() {
+        const pass = document.getElementById('adminPassword').value;
+        const stored = localStorage.getItem('adminPassword');
+        const correct = stored ? atob(stored) : 'admin123';
+        if (pass === correct) { document.getElementById('loginOverlay').style.display = 'none'; document.getElementById('adminDashboard').style.display = 'block'; loadData(); }
+        else document.getElementById('loginError').innerText = 'كلمة المرور غير صحيحة';
+    };
+    window.logoutAdmin = function() { document.getElementById('loginOverlay').style.display = 'flex'; document.getElementById('adminDashboard').style.display = 'none'; document.getElementById('adminPassword').value = ''; };
+    function showToast(msg) { const toast = document.createElement('div'); toast.className = 'toast'; toast.innerHTML = msg; document.body.appendChild(toast); setTimeout(() => toast.remove(), 3000); }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            document.getElementById(`tab-${btn.dataset.tab}`).style.display = 'block';
+        });
+    });
+    if (!localStorage.getItem('adminPassword')) localStorage.setItem('adminPassword', btoa('admin123'));
+</script>
+</body>
+</html>

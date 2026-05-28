@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+   <script src="js/dark-mode.js"></script> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Foodie Idla | المفضلة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-right"></i></button>
+                <span class="restaurant-name">Foodie Idla</span>
+                <div class="gear-icon" onclick="toggleSettings()"><i class="fas fa-cog"></i></div>
+            </div>
+            <div class="header-right">
+                <div class="dark-mode-toggle"><i class="fas fa-moon"></i></div>
+                <a href="favorites.html" class="fav-icon-header"><i class="fas fa-heart"></i><span class="fav-count" id="favCountBadge">0</span></a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCountBadge">0</span></a>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <h2>❤️ المفضلة</h2>
+            <div id="favoritesList"></div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a class="nav-item" data-page="home" href="home.html"><i class="fas fa-home"></i><span>الرئيسية</span></a>
+            <a class="nav-item" data-page="menu" href="menu.html"><i class="fas fa-utensils"></i><span>المنيو</span></a>
+            <a class="nav-item" data-page="orders" href="orders.html"><i class="fas fa-receipt"></i><span>الطلبات</span></a>
+            <a class="nav-item" data-page="store" href="home.html"><i class="fas fa-store"></i><span>المطعم</span></a>
+            <a class="nav-item" data-page="support" href="support.html"><i class="fas fa-headset"></i><span>الدعم</span></a>
+        </nav>
+    </div>
+
+    <div class="chat-bubble" onclick="toggleChat()"><i class="fas fa-robot"></i></div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot" style="padding:10px 15px;margin:8px 0;border-radius:20px;max-width:80%;background:#f0ece4;margin-right:auto;">مرحباً! أنا مساعد الشيف. كيف أقدر أساعدك؟ 🍽️</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="اسألني عن الأكلات..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="startVoice()"><i class="fas fa-microphone"></i></button>
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="scroll-to-top" id="scrollToTop"><i class="fas fa-chevron-up"></i></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
